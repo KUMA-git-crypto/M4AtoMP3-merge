@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Merger - M4A to MP3</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- lamejs for MP3 encoding -->
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Audio Merger</h1>
+            <p>M4Aファイルを結合してMP3として保存します</p>
+        </header>
+
+        <main>
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <div class="icon">🎵</div>
+                    <span>M4Aファイルをここにドロップ</span>
+                    <p>またはファイルを選択</p>
+                    <input type="file" id="file-input" accept=".m4a" multiple hidden>
+                </div>
+            </div>
+
+            <div id="file-list-container" class="file-list-container hidden">
+                <h2>読み込まれたファイル</h2>
+                <ul id="file-list" class="file-list"></ul>
+                <div class="controls">
+                    <button id="btn-merge" class="btn-primary">結合してMP3を保存</button>
+                    <button id="btn-clear" class="btn-secondary">クリア</button>
+                </div>
+            </div>
+
+            <div id="status-container" class="status-container hidden">
+                <div class="progress-wrapper">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <p id="status-text">準備中...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Audio Merger - Browser Based Utility</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
